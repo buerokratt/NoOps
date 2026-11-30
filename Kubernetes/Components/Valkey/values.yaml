@@ -1,0 +1,50 @@
+nameOverride: ""
+fullnameOverride: ""
+
+valkey:
+  replicaCount: 1
+  image:
+    repository: valkey/valkey
+    tag: 8-alpine
+    pullPolicy: IfNotPresent
+  command:
+    - valkey-server
+    - --appendonly
+    - "yes"
+  service:
+    type: ClusterIP
+    port: 6379
+  persistence:
+    enabled: false
+    storageClass: ""
+    accessModes:
+      - ReadWriteOnce
+    size: 5Gi
+  resources: {}
+
+admin:
+  replicaCount: 1
+  image:
+    repository: valkey/valkey-admin
+    tag: latest
+    pullPolicy: Always
+  deploymentMode: Web
+  service:
+    type: ClusterIP
+    port: 8081
+    targetPort: 8080
+  ingress:
+    enabled: false
+    className: nginx
+    annotations: {}
+    host: valkey-admin.example.local
+    path: /
+    pathType: Prefix
+    tls: []
+  resources: {}
+
+imagePullSecrets: []
+podAnnotations: {}
+podSecurityContext:
+  fsGroup: 1000
+
