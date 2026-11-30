@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "buerokratt-notification-node.fullname" . }}-config
+  labels:
+    {{- include "buerokratt-notification-node.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+data:
+  API_CORS_ORIGIN: "*"
+  API_DOCUMENTATION_ENABLED: "true"
+  API_PORT_PUBLIC: "3000"
+  API_PORT_PRIVATE: "3001"
+
+  # Kui TIM töötab teises Podis, kasuta näiteks:
+  # TIM_URL: "http://tim:8080"
+  TIM_URL: "http://localhost:8080"
+
+  TIM_JWT_COOKIE_NAMES: "chatJwt,customJwtCookie,customSmaxJwtCookie,userJwt,JWTTOKEN"
+  TIM_TOKEN_REVALIDATION_INTERVAL_MS: "5000"
+
+  RABBITMQ_URL: "amqp://{{ include "buerokratt-notification-node.rabbitmqName" . }}:{{ .Values.rabbitmq.port }}?heartbeat=30"
+  RABBITMQ_PREFIX: "test"
+
+
+  VALKEY_HOST: "localhost"
+  VALKEY_PORT: "6379"
+  VALKEY_USE_TLS: "false"
+  VALKEY_USERNAME: ""
+  VALKEY_PASSWORD: ""
+  VALKEY_CONNECT_TIMEOUT_MS: "10000"
+  VALKEY_REQUEST_TIMEOUT_MS: "5000"
+
+  WEB_PUSH_VAPID_SUBJECT: "mailto:notifications@example.com"
+  WEB_PUSH_VAPID_PUBLIC_KEY: ""
+  WEB_PUSH_VAPID_PRIVATE_KEY: ""
+  WEB_PUSH_TTL_SECONDS: "86400"
+  WEB_PUSH_REQUEST_TIMEOUT_MS: "10000"
+  WEB_PUSH_CONCURRENCY: "20"
+
+  NODE_ENV: "test"

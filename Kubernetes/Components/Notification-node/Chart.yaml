@@ -1,0 +1,7 @@
+apiVersion: v2
+name: buerokratt-notification-node
+description: Helm chart for Buerokratt Notification Node and RabbitMQ
+type: application
+version: 0.1.0
+appVersion: "latest"
+

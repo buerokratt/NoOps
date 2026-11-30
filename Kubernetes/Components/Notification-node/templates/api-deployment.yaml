@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "buerokratt-notification-node.fullname" . }}
+  labels:
+    {{- include "buerokratt-notification-node.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  replicas: {{ .Values.api.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/api-configmap.yaml") . | sha256sum }}
+        {{- with .Values.api.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: api
+    spec:
+      {{- with .Values.api.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+
+      securityContext:
+        {{- toYaml .Values.api.podSecurityContext | nindent 8 }}
+
+      initContainers:
+        - name: wait-for-rabbitmq
+          image: busybox:1.37
+          command:
+            - sh
+            - -c
+          args:
+            - >-
+              until nc -z
+              {{ include "buerokratt-notification-node.rabbitmqName" . }}
+              {{ .Values.rabbitmq.port }};
+              do
+                echo "Waiting for RabbitMQ";
+                sleep 2;
+              done
+
+      containers:
+        - name: api
+          image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+          imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+
+          securityContext:
+            {{- toYaml .Values.api.securityContext | nindent 12 }}
+
+          ports:
+            - name: http
+              containerPort: {{ .Values.api.ports.http }}
+              protocol: TCP
+
+            - name: secondary
+              containerPort: {{ .Values.api.ports.secondary }}
+              protocol: TCP
+
+          envFrom:
+            - configMapRef:
+                name: {{ include "buerokratt-notification-node.fullname" . }}-config
+
+            {{- if .Values.api.existingSecret }}
+            - secretRef:
+                name: {{ .Values.api.existingSecret }}
+            {{- else if .Values.api.secretEnv }}
+            - secretRef:
+                name: {{ include "buerokratt-notification-node.fullname" . }}
+            {{- end }}
+
+          {{- if .Values.api.startupProbe.enabled }}
+          startupProbe:
+            {{- omit .Values.api.startupProbe "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+
+          {{- if .Values.api.readinessProbe.enabled }}
+          readinessProbe:
+            {{- omit .Values.api.readinessProbe "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+
+          {{- if .Values.api.livenessProbe.enabled }}
+          livenessProbe:
+            {{- omit .Values.api.livenessProbe "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+
+      {{- with .Values.api.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+
+      {{- with .Values.api.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+
+      {{- with .Values.api.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

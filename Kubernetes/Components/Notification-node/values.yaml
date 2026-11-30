@@ -1,0 +1,67 @@
+nameOverride: ""
+fullnameOverride: ""
+
+api:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/buerokratt/notifications-node
+    tag: pre_alpha-1.3.1
+    pullPolicy: IfNotPresent
+  imagePullSecrets: []
+  ports:
+    http: 3000
+    secondary: 3001
+  service:
+    type: ClusterIP
+    annotations: {}
+  env: {}
+  secretEnv: {}
+  existingSecret: ""
+  podAnnotations: {}
+  podSecurityContext: {}
+  securityContext: {}
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  startupProbe:
+    enabled: true
+    tcpSocket:
+      port: http
+    failureThreshold: 30
+    periodSeconds: 2
+  readinessProbe:
+    enabled: true
+    tcpSocket:
+      port: http
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  livenessProbe:
+    enabled: true
+    tcpSocket:
+      port: http
+    initialDelaySeconds: 15
+    periodSeconds: 20
+
+rabbitmq:
+  image:
+    repository: rabbitmq
+    tag: 4.3.0-alpine
+    pullPolicy: IfNotPresent
+  port: 5672
+  service:
+    type: ClusterIP
+    annotations: {}
+  persistence:
+    enabled: false
+    storageClass: ""
+    accessModes:
+      - ReadWriteOnce
+    size: 1Gi
+  resources: {}
+  podSecurityContext: {}
+  securityContext: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
