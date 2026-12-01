@@ -22,8 +22,23 @@ spec:
   - host: ruuter.{{ .Values.domain }}
     http:
       paths:
-      - pathType: Prefix
-        path: "/"
+      paths:
+      - pathType: ImplementationSpecific
+        path: "/sse/"
+        backend:
+          service:
+            name: "{{ .Values.release_name }}"
+            port:
+              number: 4040
+      - pathType: ImplementationSpecific
+        path: "/(add|remove)-from-logout-queue"
+        backend:
+          service:
+            name: "{{ .Values.release_name }}"
+            port:
+              number: 4040
+      - pathType: ImplementationSpecific
+        path: "/(add|remove)-chat-from-termination-queue|/add-chat-to-termination-queue"
         backend:
           service:
             name: "{{ .Values.release_name }}"
