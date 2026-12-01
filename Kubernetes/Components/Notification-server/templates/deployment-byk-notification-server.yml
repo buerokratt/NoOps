@@ -15,6 +15,12 @@ spec:
       containers:
         - name: "{{ .Values.release_name }}"
           image: "{{ .Values.images.scope.registry }}/{{ .Values.images.scope.repository }}:{{ .Values.images.scope.tag }}"
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              ##TEMP LOGS CHANGE
+              sed -i -e "/console.log('Headers:'/d" -e "/console.log('Body:'/d" -e "s/'Failed to get Azure Agentic access token:', error)/'Failed to get Azure Agentic access token:', error.message)/" /app/src/server.js /app/src/azureAgenticAuth.js
+              exec npm run start
           ports:
             - containerPort: 4040
           env:
@@ -89,9 +95,7 @@ spec:
             - "-c"
             - |
               git clone --branch main --single-branch https://github.com/buerokratt/Buerokratt-Chatbot.git /app/Buerokratt-Chatbot && \
-              cp -r /app/Buerokratt-Chatbot/notification-server/* /app/notification-server/ && \
-              ##TEMP LOGS CHANGE
-              sed -i -e "/console.log('Headers:'/d" -e "/console.log('Body:'/d" -e "s/'Failed to get Azure Agentic access token:', error)/'Failed to get Azure Agentic access token:', error.message)/" /app/notification-server/src/server.js /app/notification-server/src/azureAgenticAuth.js
+              cp -r /app/Buerokratt-Chatbot/notification-server/* /app/notification-server/ 
           volumeMounts:
             - name: notification-server
               mountPath: /app/notification-server 
