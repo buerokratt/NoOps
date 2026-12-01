@@ -4,7 +4,7 @@ metadata:
   name: "{{ .Values.release_name }}-ingress"
   annotations:
     kubernetes.io/ingress.class: "nginx"
-    nginx.ingress.kubernetes.io/enable-cors: "true"
+    #nginx.ingress.kubernetes.io/enable-cors: "true"
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     cert-manager.io/cluster-issuer: {{ .Values.ingress.certIssuerName | quote }}
     nginx.ingress.kubernetes.io/server-snippet: |
@@ -17,12 +17,20 @@ spec:
       http:
         paths:
           - pathType: Prefix
-            path: "/"
+            path: "/oauth2/authorization/"
             backend:
               service:
                 name: "{{ .Values.release_name }}"
                 port:
                   number: 8085
+          - pathType: Prefix
+            path: "/authenticate"
+            backend:
+              service:
+                name: "{{ .Values.release_name }}"
+                port:
+                  number: 8085
+                  
   tls:
     - hosts:
         - tim.{{ .Values.domain }}
