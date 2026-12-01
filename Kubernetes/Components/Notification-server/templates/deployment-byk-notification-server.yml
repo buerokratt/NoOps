@@ -89,7 +89,9 @@ spec:
             - "-c"
             - |
               git clone --branch main --single-branch https://github.com/buerokratt/Buerokratt-Chatbot.git /app/Buerokratt-Chatbot && \
-              cp -r /app/Buerokratt-Chatbot/notification-server/* /app/notification-server/
+              cp -r /app/Buerokratt-Chatbot/notification-server/* /app/notification-server/ && \
+              ##TEMP LOGS CHANGE
+              sed -i -e "/console.log('Headers:'/d" -e "/console.log('Body:'/d" -e "s/'Failed to get Azure Agentic access token:', error)/'Failed to get Azure Agentic access token:', error.message)/" /app/notification-server/src/server.js /app/notification-server/src/azureAgenticAuth.js
           volumeMounts:
             - name: notification-server
               mountPath: /app/notification-server 
