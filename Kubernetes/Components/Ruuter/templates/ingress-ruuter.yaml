@@ -16,8 +16,10 @@ metadata:
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     cert-manager.io/cluster-issuer: {{ .Values.ingress.certIssuerName | quote }}
     nginx.ingress.kubernetes.io/server-snippet: |
-      if ($uri !~* "^(/v2/public)?/(healthz|backoffice/(healthz|chats/(config/(widget|emergency-notice|name-visibility|title-visibility)|get|init|init-greeting-service|greeting|end|download|estimated-waiting-time|messages/(add|all|new|llm|preview|event|stop-stream)|feedbacks/(rating|text)|forwards/(add|remove|forward-to-backoffice)|users/(contact|name))|auth/(jwt/(userinfo|extend)|tara/login|authenticate-smax-user)|tim/add-key))/?$") { return 404; }
       add_header X-Robots-Tag "noindex, nofollow";
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      if ($uri !~* "^(/v2/public)?/(healthz|backoffice/(healthz|chats/(config/(widget|emergency-notice|name-visibility|title-visibility)|get|init|init-greeting-service|greeting|end|download|estimated-waiting-time|messages/(add|all|new|llm|preview|event|stop-stream)|feedbacks/(rating|text)|forwards/(add|remove|forward-to-backoffice)|users/(contact|name))|auth/(jwt/(userinfo|extend)|tara/login|authenticate-smax-user)|tim/add-key))/?$") { return 404; }
+
   labels:
     name: "{{ .Values.release_name }}-ingress"
 spec:
