@@ -234,6 +234,9 @@ spec:
               value: "{{ .Values.s3ferry.chats.key }}"
             - name: S3_CHATSPUBLIC_DATA_BUCKET_NAME
               value: history
+            - name: S3_CHATSPUBLIC_DATA_BUCKET_PATH
+            - name: S3_CHATSPUBLIC_FS_DATA_DIRECTORY_PATH
+              value: /rasa
             - name: API_PORT
               value: '3001'
           envFrom:
