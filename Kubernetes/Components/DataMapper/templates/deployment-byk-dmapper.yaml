@@ -224,6 +224,16 @@ spec:
             - name: S3_CHATS_DATA_BUCKET_PATH
             - name: S3_CHATS_FS_DATA_DIRECTORY_PATH
               value: /rasa
+            - name: S3_CHATSPUBLIC_ENDPOINT_URL
+              value: "https://{{ .Values.s3ferry.chats.url }}"
+            - name: S3_CHATSPUBLIC_REGION
+              value: us-east-1
+            - name: S3_CHATSPUBLIC_ACCESS_KEY_ID
+              value: "{{ .Values.s3ferry.chats.id }}"
+            - name: S3_CHATSPUBLIC_SECRET_ACCESS_KEY
+              value: "{{ .Values.s3ferry.chats.key }}"
+            - name: S3_CHATSPUBLIC_DATA_BUCKET_NAME
+              value: history
             - name: API_PORT
               value: '3001'
           envFrom:
