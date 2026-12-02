@@ -116,6 +116,8 @@ spec:
           env:
             - name: logging.level.root
               value: "{{ .Values.env.LOGGING_LEVEL_ROOT }}"
+            - name: logging.level.ee.buerokratt.ruuter.helper
+              value: "{{ .Values.env.LOGGING_LEVEL_RUUTER_HELPER }}"
             - name: LOG_LEVEL_TIMING
               value: "{{ .Values.env.LOG_LEVEL_TIMING }}"
             - name: application.logging.displayRequestContent
