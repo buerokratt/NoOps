@@ -49,6 +49,7 @@ images:
     repository: "buerokratt/buerokratt-dsl"
     tag: "{{ module.training.image.version }}" # Images (tags) are up to date, currently no changes needed 
 env:
+  LOGGING_LEVEL_RUUTER_HELPER: "WARN"
   LOGGING_LEVEL_ROOT: "INFO"
   LOG_LEVEL_TIMING: "INFO"
   APPLICATION_LOGGING_DISPLAY_REQUEST_CONTENT: "false"
