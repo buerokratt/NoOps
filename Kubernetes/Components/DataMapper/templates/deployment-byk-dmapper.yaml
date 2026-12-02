@@ -212,7 +212,7 @@ spec:
             - name: S3_DEFAULT_FS_DATA_DIRECTORY_PATH
               value: ./data
             - name: S3_CHATS_ENDPOINT_URL
-              value: "https://{{ .Values.s3ferry.chats.url }}"
+              value: "http://seaweed-seaweedfs-s3:8333"
             - name: S3_CHATS_REGION
               value: us-east-1
             - name: S3_CHATS_ACCESS_KEY_ID
