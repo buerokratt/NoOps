@@ -49,17 +49,17 @@ spec:
           volumeMounts:
             - name: resql-volume
               mountPath: /root/DSL/
-        - name: init-copy-files-services
-          image: "{{ .Values.images.services.registry }}/{{ .Values.images.services.repository }}:{{ .Values.images.services.tag }}"
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              pwd
-              cp -r ../Resql/services /root/DSL/
-              ls -la /root/DSL/
-          volumeMounts:
-            - name: resql-volume
-              mountPath: /root/DSL/
+        #- name: init-copy-files-services
+        #  image: "{{ .Values.images.services.registry }}/{{ .Values.images.services.repository }}:{{ .Values.images.services.tag }}"
+        #  command: ["/bin/sh", "-c"]
+        #  args:
+        #    - |
+        #      pwd
+        #      cp -r ../Resql/services /root/DSL/
+        #      ls -la /root/DSL/
+        #  volumeMounts:
+        #    - name: resql-volume
+        #      mountPath: /root/DSL/
 
         - name: init-copy-files-ckb-llm
           image: "{{ .Values.images.backoffice.registry }}/{{ .Values.images.backoffice.repository }}:{{ .Values.images.backoffice.tag }}"
