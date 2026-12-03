@@ -101,17 +101,17 @@ spec:
           volumeMounts:
             - name: dmapper-volume
               mountPath: /workspace/app/module/
-        - name: init-copy-files-services
-          image: "{{ .Values.images.services.registry }}/{{ .Values.images.services.repository }}:{{ .Values.images.services.tag }}"
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              pwd
-              cp -r ../DataMapper/services /workspace/app/module/
-              ls -la /workspace/app/module/
-          volumeMounts:
-            - name: dmapper-volume
-              mountPath: /workspace/app/module/
+        #- name: init-copy-files-services
+        #  image: "{{ .Values.images.services.registry }}/{{ .Values.images.services.repository }}:{{ .Values.images.services.tag }}"
+        #  command: ["/bin/sh", "-c"]
+        #  args:
+        #    - |
+        #      pwd
+        #      cp -r ../DataMapper/services /workspace/app/module/
+        #      ls -la /workspace/app/module/
+        #  volumeMounts:
+        #    - name: dmapper-volume
+        #      mountPath: /workspace/app/module/
         - name: datamapper-service-dsl
           image: alpine/git:2.36.3
           volumeMounts:
