@@ -52,17 +52,17 @@ spec:
           volumeMounts:
             - name: privateruuter-volume
               mountPath: /DSL/             
-        - name: init-copy-files-services
-          image: "{{ .Values.images.services.registry }}/{{ .Values.images.services.repository }}:{{ .Values.images.services.tag }}"
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              pwd
-              cp -r ../Ruuter/services /shared-data
-              ls -la 
-          volumeMounts:
-            - name: shared-volume
-              mountPath: /shared-data/    
+        #- name: init-copy-files-services
+        #  image: "{{ .Values.images.services.registry }}/{{ .Values.images.services.repository }}:{{ .Values.images.services.tag }}"
+        #  command: ["/bin/sh", "-c"]
+        #  args:
+        #    - |
+        #      pwd
+        #      cp -r ../Ruuter/services /shared-data
+        #      ls -la 
+        #  volumeMounts:
+        #    - name: shared-volume
+        #      mountPath: /shared-data/    
         - name: init-copy-files-ckb-llm
           image: "{{ .Values.images.backoffice.registry }}/{{ .Values.images.backoffice.repository }}:{{ .Values.images.backoffice.tag }}"
           command: ["/bin/sh", "-c"]
@@ -90,14 +90,14 @@ spec:
               # Try to change ownership and permissions
               echo "Attempting to change ownership and permissions..."
               chown -R 1000:1000 /shared-data || echo "Failed to change ownership"
-              chmod -R 777 /shared-data/services || echo "Failed to change permissions"
+              #chmod -R 777 /shared-data/services || echo "Failed to change permissions"
               
               # Log directory permissions after changes
               echo "Permissions for /shared-data after attempting change:"
-              ls -ld /shared-data/services
+              #ls -ld /shared-data/services
 
               # Create symlink
-              ln -s /shared-data/services/ /DSL/
+              #ln -s /shared-data/services/ /DSL/
           volumeMounts:
             - name: privateruuter-volume
               mountPath: /DSL/
