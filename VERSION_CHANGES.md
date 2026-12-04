@@ -1480,3 +1480,121 @@ index 17bbe61..2d209d8 100644
  
 ```
 
+## Change on 2026-12-04 13:59:21 (EET)
+**Author:** ffrose <119657383+ffrose@users.noreply.github.com>
+
+```diff
+diff --git a/VERSIONS.md b/VERSIONS.md
+index 2d209d8..98bf2c6 100644
+--- a/VERSIONS.md
++++ b/VERSIONS.md
+@@ -2,34 +2,30 @@
+ 
+ All application version numbers listed here represent the latest available **release versions** intended for deployment.
+ 
+-Upcoming version - **V3.3.2**
++Upcoming version - **V3.4.1**
+ ---
+ 
+ | Application         | Latest Version | Release Date |
+ |---------------------|----------------|--------------|
+-| Ruuter              | v2.2.9         | 2026-01-13   |
+-| Ruuter-Private      | v2.2.9         | 2026-01-13   |
+-| Resql               | v1.3.5         | 2026-01-13   |
+-| TIM                 | v2.3.6         | 2026-01-13   |
+-| CronManager         | v3.3.1       | 03-09-2026   |
+-| DataMapper          | v3.3.2        | 03-09-2026   |
+-| NotificationsNode   | v3.3.2-notification-node| 03-09-2026    |
+-| OpenSearch          | 1.3.16         | 2026-01-13   |
+-| S3Ferry             | v1.1.3         | 18-05-2026   |
+-| S3Ferry-publish     | pre-alpha-1.1.1| 2026-01-13   |
+-| XTR                 | pre-alpha-test-1.1.3| 2026-01-13   |
+-| widget              | v3.3.2       | 31-07-2026   |
+-| backoffice          | v3.3.2        | 03-09-2026    |
+-| analytics           | v3.3.2        | 03-09-2026   |
+-| training            | v2.1.51        | 18-05-2026   |
+-| service             | v3.3.2        | 03-09-2026   |
+-| AuthLayer           | v1.1.2         | 2026-01-13   |
+-| UsersDB             | postgres:14.1  | 2026-01-13   |
+-| TimDB               | postgres:14.1  | 2026-01-13   |
+-| Backoffice DSL                 | backoffice-module-main-3.3.2 | 03-09-2026  |
+-| Analytics DSL                 | analytics-module-main-3.3.2  | 03-09-2026   |
+-| Training DSL                 | training-module-test-3.3.6  | 03-07-2026   |
+-| Service DSL                 | service-module-test-main-3.3.2  | 03-09-2026   |
++| Ruuter              | v3.3.1         | 04-12-2026   |
++| Ruuter-Private      | v3.3.1         | 04-12-2026   |
++| Resql               | v3.3.1         | 04-12-2026   |
++| TIM                 | v3.3.1         | 04-12-2026   |
++| CronManager         | v3.3.2       | 04-12-2026   |
++| DataMapper          | v3.3.2        | 04-12-2026   |
++| NotificationsNode   | v3.4.1-notification-node| 04-12-2026    |
++| OpenSearch          | 1.3.16         | 04-12-2026   |
++| XTR                 | pre-alpha-test-1.1.3| 04-12-2026   |
++| widget              | v3.4.1       | 04-12-2026   |
++| backoffice          | v3.4.1        | 04-12-2026    |
++| analytics           | v3.4.1        | 04-12-2026   |
++| service             | v3.4.1        | 04-12-2026   |
++| AuthLayer           | v1.1.2         | 04-12-2026   |
++| UsersDB             | postgres:14.1  | 04-12-2026   |
++| TimDB               | postgres:14.1  | 04-12-2026   |
++| Backoffice DSL                 | backoffice-module-main-3.4.1.1 | 04-12-2026  |
++| Analytics DSL                 | analytics-module-main-3.4.1.1  | 04-12-2026   |
++| Service DSL                 | service-module-main-3.4.1.1  | 04-12-2026   |
+ ---
+ 
+ 
+@@ -39,29 +35,29 @@ Current version - V3.1.1
+ 
+ | Application         | Latest Version | Release Date |
+ |---------------------|----------------|--------------|
+-| Ruuter              | v2.2.8         | 2026-01-13   |
+-| Ruuter-Private      | v2.2.8         | 2026-01-13   |
+-| Resql               | v1.3.5         | 2026-01-13   |
+-| TIM                 | v2.3.6         | 2026-01-13   |
+-| CronManager         | v1.1.40        | 2026-01-13   |
+-| DataMapper          | v2.2.31        | 2026-01-13   |
+-| NotificationsNode   | v2.1.79-notification-node| 2026-01-13   |
+-| OpenSearch          | 1.3.16         | 2026-01-13   |
+-| S3Ferry             | pre-alpha-1.1.1| 2026-01-13   |
+-| S3Ferry-publish     | pre-alpha-1.1.1| 2026-01-13   |
+-| XTR                 | pre-alpha-test-1.1.3| 2026-01-13   |
+-| widget              | v2.1.61        | 2026-01-13   |
+-| backoffice          | v2.1.79        | 2026-01-13   |
+-| analytics           | v1.1.38        | 2026-01-13   |
+-| training            | v2.1.40        | 2026-01-13   |
+-| service             | v1.1.44        | 2026-01-13   |
+-| AuthLayer           | v1.1.2         | 2026-01-13   |
+-| UsersDB             | postgres:14.1  | 2026-01-13   |
+-| TimDB               | postgres:14.1  | 2026-01-13   |
+-| Backoffice DSL                 | backoffice-module-test-3.1.7-stage | 2026-01-13   |
+-| Analytics DSL                 | analytics-module-test-1.6.14  | 2026-01-13   |
+-| Training DSL                 | training-module-test-1.6.7  | 2026-01-13   |
+-| Service DSL                 | service-module-test-1.6.3  | 2026-01-13   |
++| Ruuter              | v2.2.8         | 04-12-2026   |
++| Ruuter-Private      | v2.2.8         | 04-12-2026   |
++| Resql               | v1.3.5         | 04-12-2026   |
++| TIM                 | v2.3.6         | 04-12-2026   |
++| CronManager         | v1.1.40        | 04-12-2026   |
++| DataMapper          | v2.2.31        | 04-12-2026   |
++| NotificationsNode   | v2.1.79-notification-node| 04-12-2026   |
++| OpenSearch          | 1.3.16         | 04-12-2026   |
++| S3Ferry             | pre-alpha-1.1.1| 04-12-2026   |
++| S3Ferry-publish     | pre-alpha-1.1.1| 04-12-2026   |
++| XTR                 | pre-alpha-test-1.1.3| 04-12-2026   |
++| widget              | v2.1.61        | 04-12-2026   |
++| backoffice          | v2.1.79        | 04-12-2026   |
++| analytics           | v1.1.38        | 04-12-2026   |
++| training            | v2.1.40        | 04-12-2026   |
++| service             | v1.1.44        | 04-12-2026   |
++| AuthLayer           | v1.1.2         | 04-12-2026   |
++| UsersDB             | postgres:14.1  | 04-12-2026   |
++| TimDB               | postgres:14.1  | 04-12-2026   |
++| Backoffice DSL                 | backoffice-module-test-3.1.7-stage | 04-12-2026   |
++| Analytics DSL                 | analytics-module-test-1.6.14  | 04-12-2026   |
++| Training DSL                 | training-module-test-1.6.7  | 04-12-2026   |
++| Service DSL                 | service-module-test-1.6.3  | 04-12-2026   |
+ ---
+ 
+ ## Versioning Notes
+```
+
