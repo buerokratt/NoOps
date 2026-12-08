@@ -1,3 +1,30 @@
+Latest version - **V3.4.1**
+---
+
+| Application         | Latest Version | Release Date |
+|---------------------|----------------|--------------|
+| Ruuter              | v3.3.1         | 04-12-2026   |
+| Ruuter-Private      | v3.3.1         | 04-12-2026   |
+| Resql               | v3.3.1         | 04-12-2026   |
+| TIM                 | v3.3.1         | 04-12-2026   |
+| CronManager         | v3.3.2       | 04-12-2026   |
+| DataMapper          | v3.3.2        | 04-12-2026   |
+| NotificationsNode   | v3.4.1-notification-node| 04-12-2026    |
+| OpenSearch          | 1.3.16         | 04-12-2026   |
+| XTR                 | pre-alpha-test-1.1.3| 04-12-2026   |
+| widget              | v3.4.1       | 04-12-2026   |
+| backoffice          | v3.4.1        | 04-12-2026    |
+| analytics           | v3.4.1        | 04-12-2026   |
+| service             | v3.4.1        | 04-12-2026   |
+| AuthLayer           | v1.1.2         | 04-12-2026   |
+| UsersDB             | postgres:14.1  | 04-12-2026   |
+| TimDB               | postgres:14.1  | 04-12-2026   |
+| Backoffice DSL                 | backoffice-module-main-3.4.1.1 | 04-12-2026  |
+| Analytics DSL                 | analytics-module-main-3.4.1.1  | 04-12-2026   |
+| Service DSL                 | service-module-main-3.4.1.1  | 04-12-2026   |
+---
+
+
 ## TEST
 
 | Client                      | Version | Board |
