@@ -84,8 +84,11 @@ ingress:
     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
     nginx.ingress.kubernetes.io/configuration-snippet: |
+      set $s3ok 0;
+      if ($args ~ "X-Amz-Signature=") { set $s3ok 1; }
+      if ($http_authorization ~ "^AWS4-HMAC-SHA256") { set $s3ok 1; }
       if ($request_method !~ ^(GET|HEAD)$) { return 404; }
-      if ($args !~ "X-Amz-Signature=") { return 404; }
+      if ($s3ok = 0) { return 404; }
   tls:
     enabled: true
     secretName: seaweedfs-s3-tls
