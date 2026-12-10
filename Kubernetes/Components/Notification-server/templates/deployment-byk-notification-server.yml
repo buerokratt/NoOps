@@ -15,12 +15,6 @@ spec:
       containers:
         - name: "{{ .Values.release_name }}"
           image: "{{ .Values.images.scope.registry }}/{{ .Values.images.scope.repository }}:{{ .Values.images.scope.tag }}"
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              ##TEMP LOGS CHANGE
-              sed -i -e "/console.log('Headers:'/d" -e "/console.log('Body:'/d" -e "s/'Failed to get Azure Agentic access token:', error)/'Failed to get Azure Agentic access token:', error.message)/" /app/src/server.js /app/src/azureAgenticAuth.js
-              exec npm run start
           ports:
             - containerPort: 4040
           env:
